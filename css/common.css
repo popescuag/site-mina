@@ -151,11 +151,13 @@
     grid-area: footer;
     display: grid;
     grid-template-areas:
-      "h h h h"
-      "phone email linkedin schedule";
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+      "h h h h h"
+      "phone email linkedin schedule address";
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     grid-template-rows: 25px 1fr;
     border: 0px solid #301293;
+    /* footer line and contact info sit 0.5cm lower */
+    padding-top: calc(10px + 0.5cm);
   }
   
   .mainContainer > div.footer > div.h {
@@ -244,6 +246,28 @@
     border: 0px solid #931227;
   }
   .mainContainer > div.footer > div.schedule > div.fdesc {
+    grid-area: fdesc;
+    text-align: left;
+    padding-top: 0px;
+    border: 0px solid #931227;
+  }
+
+  .mainContainer > div.footer > div.address {
+    grid-area: address;
+    border: 0px solid #301293;
+    display: grid;
+    grid-template-rows: 1fr 2fr;
+    grid-template-areas:
+      "fname"
+      "fdesc";
+  }
+  .mainContainer > div.footer > div.address > div.fname {
+    grid-area: fname;
+    text-align: left;
+    padding-top: 0px;
+    border: 0px solid #931227;
+  }
+  .mainContainer > div.footer > div.address > div.fdesc {
     grid-area: fdesc;
     text-align: left;
     padding-top: 0px;
@@ -392,7 +416,8 @@
        "phone"
        "email"
        "linkedin"
-       "schedule";
+       "schedule"
+       "address";
       grid-template-columns: 1fr;
     }
 
@@ -482,6 +507,14 @@
       text-align: center;
     }
     .footer > div.schedule > div.fdesc {
+      grid-area: fdesc;
+      text-align: center;
+    }
+    .footer > div.address > div.fname {
+      grid-area: fname;
+      text-align: center;
+    }
+    .footer > div.address > div.fdesc {
       grid-area: fdesc;
       text-align: center;
     }

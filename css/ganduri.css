@@ -1,0 +1,39 @@
+@import url("common.css");
+
+.mainContainer > div.content > div.innerContent {
+  display: grid;
+  grid-template-areas:
+    "right";
+  grid-template-columns: 1fr;
+  background-color: white;
+  padding: 15px;
+}
+
+.mainContainer > div.content > div.innerContent > div.right {
+  grid-area: right;
+  text-align: left;
+  padding: 10px 10%;
+}
+
+.orangetext {
+  font-family: cormorantSemiBold;
+  color: orange;
+  text-align: left;
+  font-size: 24px;
+  padding-bottom: 20px;
+}
+
+.mytext {
+  word-wrap: break-word;
+  text-align: left;
+  line-height: 24px;
+  font-size: 16px;
+  font-family: avenirLight;
+  color: black;
+}
+
+@media only screen and (max-width: 700px) {
+  .mainContainer > div.content > div.innerContent > div.right {
+    padding: 20px;
+  }
+}
