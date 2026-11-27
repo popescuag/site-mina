@@ -44,7 +44,7 @@
 
 .article-title {
   font-family: cormorantSemiBold;
-  color: orange;
+  color: black;
   text-align: left;
   font-size: 30px;
   line-height: 36px;
@@ -53,15 +53,15 @@
 .article-date {
   font-family: avenirLight;
   font-size: 14px;
-  color: gray;
+  color: orange;
   padding-top: 4px;
   padding-bottom: 16px;
 }
 
 .article-img {
   display: block;
-  width: 100%;
-  max-width: 800px;
+  width: 50%;
+  max-width: 400px;
   height: auto;
   margin-bottom: 20px;
 }
@@ -69,5 +69,8 @@
 @media only screen and (max-width: 700px) {
   .mainContainer > div.content > div.innerContent > div.right {
     padding: 20px;
+  }
+  .article-img {
+    width: 100%;
   }
 }
