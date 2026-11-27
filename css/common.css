@@ -593,4 +593,9 @@
   .mobile-menu {
     display: none !important;
   }
+  /* footer info (not the line) shifted 1cm right so it sits centered */
+  .mainContainer > div.footer > div:not(.h) {
+    position: relative;
+    left: 1cm;
+  }
 }
