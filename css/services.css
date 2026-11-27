@@ -5,10 +5,10 @@
     padding-left: 0px;
     border: 0px solid #129328;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
-    "contentHeader contentHeader contentHeader"
-    "footer-left footer-center footer-right";
+    "contentHeader contentHeader"
+    "footer-left footer-center";
     gap: 1px;
     color: black;
   }
@@ -57,12 +57,11 @@
     border: 0px solid #129328;
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 20px 1fr 1fr 1fr;
+    grid-template-rows: 20px 1fr 1fr;
     grid-template-areas:
     "contentHeader"
     "footer-left"
-    "footer-center"
-    "footer-right";
+    "footer-center";
     gap: 1px;
     color: black;
   }
