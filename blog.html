@@ -3,11 +3,11 @@
 <head>
 	<title>Simina Popescu - Gânduri</title>
 	<link rel="icon" type="image/x-icon" href="images/favicon.png">
-	<link rel="canonical" href="https://siminapopescu.ro/index.html" />
+	<link rel="canonical" href="https://siminapopescu.ro/blog.html" />
 	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/blog.css?v=2">
+	<link rel="stylesheet" href="css/blog.css?v=14">
 </head>
 <body>
 
@@ -37,27 +37,41 @@
 	<div class="content">
 		<div class="pad-left"></div>
 		<div class="innerContent">
+			<!-- "Librărie": lista se completează din js/librarie.js (acolo se adaugă articolele noi) -->
+			<nav class="library" data-base="articole/">
+				<div class="library-title">Librărie</div>
+				<ul></ul>
+			</nav>
 			<div class="right">
 				<div class="orangetext intro">
 					Gânduri… este un spațiu în care experiențele personale se întâlnesc cu întrebările pe care le aduc oamenii în terapie. Nu pentru a oferi răspunsuri, ci pentru a pune în cuvinte trăiri uneori greu de recunoscut, chiar și față de noi înșine. Gânduri despre lucruri obișnuite, dar nu întotdeauna ușor de trăit, despre ceea ce ne apropie, chiar și atunci când avem impresia că suntem singuri în experiențele noastre.
 				</div>
-				<!-- Articolele: cel mai nou primul -->
-				<div class="article">
+				<!-- Articolele: cel mai nou primul. Aici apare doar începutul fiecăruia;
+				     textul întreg este în articole/<id>.html (id-ul din js/librarie.js) -->
+				<div class="article" id="salvatorul-obosit">
 					<div class="article-head">
 						<div class="article-meta">
-							<div class="article-title">Invizibilitate socială</div>
-							<div class="article-date">27.11.2026</div>
+							<div class="article-title"><a href="articole/salvatorul-obosit.html">Salvatorul obosit</a></div>
+							<div class="article-date">04.12.2026 · 3 min de citit</div>
 						</div>
-						<img src="images/invizibilitate.png" class="article-img" alt="Invizibilitate socială"/>
+						<a href="articole/salvatorul-obosit.html" class="article-img"><img src="images/salvatorul-obosit.png" alt="Salvatorul obosit"/></a>
 					</div>
 					<div class="mytext">
-						<p>Acum mă simt așa cum am fost cea mai mare parte a vieții mele, dar în grade diferite de intensitate. Am fost întotdeauna invizibilă: la început pentru că mi s-a cerut, iar mai apoi pentru că nu am știut să fiu altfel și pentru că mi s-a părut că e periculos să fiu altfel.</p>
-						<p>Dacă aș încerca să devin vizibilă, alții m-ar vedea așa cum mă văd și eu de multe ori: incapabilă, tristă, agitată, neliniștită, perfecționistă, răutăcioasă, proastă. Câte etichete!</p>
-						<p>Mă simt ca într-un magazin la reduceri, unde etichetele sunt roșii, vizibile și atrăgătoare pentru toți. Nimeni nu se mai întreabă ce este produsul. Toți se uită la reducere. Pare că etichetele pe care încerc să le afișez de multe ori nu sunt văzute pentru ceea ce sunt. Toți așteaptă ieftinirea pentru că poate e mai ușor de dus, pentru că atunci așteptările sunt mai joase, investiția este mai mică, se explică cumva. Toată lumea vrea o reducere, chiar și când vine vorba de valoarea umană.</p>
-						<p>Așa că, de cele mai multe ori, vreau să fiu invizibilă, dar apoi îmi pare rău, pentru că în puținele momente în care mă vede cineva mă simt bine. Îmi dau seama că pot fi bine, fără să mă simt vinovată. Îmi dau seama că atunci când sunt văzută parcă cresc, parcă îmi doresc să fac totul mai bine, vreau să explorez, să cresc…</p>
-						<p>Ce mi-ar fi plăcut să simt asta mai des! Ce mi-aș fi dorit să fiu crescută așa!</p>
-						<div class="article-quote">Încep să cred că nu invizibilitatea este o superputere, ci vizibilitatea.</div>
-						<p>Așa că, dacă ar fi să aleg o superputere, aleg să fiu văzută așa cum sunt, în toată natura mea umană, imperfectă și contradictorie.</p>
+						<p class="article-excerpt">Mă gândesc uneori cât de bine trebuie să fie să fii supererou. Să fii admirat, puternic, curajos. Să faci lucruri ieșite din comun și să reușești acolo unde alții nu pot. Să fii mereu acolo, pregătit să ajuți, să repari, să salvezi. Să fii soluția cuiva. Utilitate, eficiență, curaj, admirație din plin. Ce mai, pare o viață de invidiat.</p>
+						<a href="articole/salvatorul-obosit.html" class="read-more">Citește mai departe &rarr;</a>
+					</div>
+				</div>
+				<div class="article" id="invizibilitate-sociala">
+					<div class="article-head">
+						<div class="article-meta">
+							<div class="article-title"><a href="articole/invizibilitate-sociala.html">Invizibilitate socială</a></div>
+							<div class="article-date">27.11.2026 · 2 min de citit</div>
+						</div>
+						<a href="articole/invizibilitate-sociala.html" class="article-img"><img src="images/invizibilitate.png" alt="Invizibilitate socială"/></a>
+					</div>
+					<div class="mytext">
+						<p class="article-excerpt">Acum mă simt așa cum am fost cea mai mare parte a vieții mele, dar în grade diferite de intensitate. Am fost întotdeauna invizibilă: la început pentru că mi s-a cerut, iar mai apoi pentru că nu am știut să fiu altfel și pentru că mi s-a părut că e periculos să fiu altfel.</p>
+						<a href="articole/invizibilitate-sociala.html" class="read-more">Citește mai departe &rarr;</a>
 					</div>
 				</div>
 			</div>
@@ -152,6 +166,8 @@ Array.from(document.querySelectorAll('#mobileMenu a[href]')).forEach(function(li
   });
 });
 </script>
+
+<script src="js/librarie.js?v=2"></script>
 
 </body>
 </html>

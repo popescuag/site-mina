@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" width="24" height="32">
+  <!-- a single petal, slightly tilted: rounded top, pointed base, with a soft middle vein -->
+  <g transform="rotate(20 12 16)">
+    <path d="M12 30 C5 24 3.5 13 6.5 6 C8.5 1.5 15.5 1.5 17.5 6 C20.5 13 19 24 12 30 Z" fill="orange"/>
+    <path d="M12 26 C11.2 19 11.2 12 12 6" fill="none" stroke="white" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,12 +1,85 @@
 @import url("common.css?v=2");
 
+html {
+  scroll-behavior: smooth;
+}
+
 .mainContainer > div.content > div.innerContent {
   display: grid;
   grid-template-areas:
-    "right";
-  grid-template-columns: 1fr;
+    "library right";
+  grid-template-columns: 200px 1fr;
+  gap: 30px;
   background-color: white;
   padding: 15px;
+}
+
+/* "Librărie": list of article titles on the left; it stays in view while scrolling.
+   Its top padding and sticky offset mirror the 10px top padding of the column
+   on the right, so its line stays level with the intro's line, scrolled or not. */
+.library {
+  grid-area: library;
+  align-self: start;
+  position: sticky;
+  top: -10px;
+  text-align: left;
+  padding: 10px 0 0 0;
+}
+
+/* the script gives this the intro's height, so both orange lines line up */
+.library-title {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: cormorantSemiBold;
+  color: orange;
+  font-size: 22px;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid orange;
+}
+
+.library ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.library li {
+  margin-bottom: 14px;
+}
+
+.library a {
+  display: block;
+  font-family: avenirLight;
+  font-size: 15px;
+  line-height: 20px;
+  color: black;
+  text-decoration: none;
+}
+
+.library a:hover {
+  color: orange;
+}
+
+/* the article being read: orange, with a small orange mark on the left */
+.library a.active {
+  color: orange;
+  border-left: 2px solid orange;
+  padding-left: 8px;
+  margin-left: -10px;
+}
+
+.library-date {
+  display: block;
+  font-size: 12px;
+  color: orange;
+}
+
+/* when jumping to an article, stop just below the fixed intro */
+.article {
+  scroll-margin-top: calc(var(--intro-h, 0px) + 10px);
 }
 
 .mainContainer > div.content > div.innerContent > div.right {
@@ -57,9 +130,102 @@
   padding-bottom: 30px;
 }
 
-/* thin orange line between articles */
+/* a petal between articles, like a chapter break in a book */
 .article + .article {
-  border-top: 1px solid orange;
+  padding-top: 1.5cm;
+}
+
+.article + .article::before {
+  content: "";
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: 32px;
+  margin: 0 auto 1.5cm;
+  /* the petal in the middle, a short thin line on each side */
+  background:
+    url("../images/petala.svg") center center / 24px 32px no-repeat,
+    linear-gradient(orange, orange) left center / 80px 1px no-repeat,
+    linear-gradient(orange, orange) right center / 80px 1px no-repeat;
+}
+
+/* on the Gânduri page each article shows only its beginning */
+.article-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.read-more {
+  font-family: avenirMedium, avenirLight;
+  font-size: 15px;
+  color: orange;
+  text-decoration: none;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+/* title and photo of a summary also open the article */
+.article-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  color: orange;
+}
+
+/* on an article's own page: link back to Gânduri, above an orange line */
+.page-top {
+  padding: 10px 0 20px 0;
+  border-bottom: 1px solid orange;
+}
+
+.page-top a {
+  font-family: avenirLight;
+  font-size: 15px;
+  color: orange;
+  text-decoration: none;
+}
+
+.page-top a:hover {
+  text-decoration: underline;
+}
+
+/* round "back to top" button, bottom right, appears after scrolling down */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid orange;
+  background-color: white;
+  color: orange;
+  font-size: 20px;
+  line-height: 42px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  background-color: orange;
+  color: white;
 }
 
 /* key sentence highlighted as a quote */
@@ -121,8 +287,76 @@
 }
 
 @media only screen and (max-width: 700px) {
+  /* on phones the list sits above the intro and scrolls normally */
+  .mainContainer > div.content > div.innerContent {
+    grid-template-areas:
+      "library"
+      "right";
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .library {
+    position: static;
+    padding: 0 20px;
+  }
+  /* on phones the list is folded: tapping "Librărie ▾" opens it */
+  .library-title {
+    cursor: pointer;
+    user-select: none;
+  }
+  .library-title::after {
+    content: "\25BE";
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+  .library.open .library-title::after {
+    transform: rotate(180deg);
+  }
+  .library ul {
+    display: none;
+  }
+  .library.open ul {
+    display: block;
+  }
+  .library a.active {
+    margin-left: 0;
+  }
+  /* on phones the "back to top" button is small and see-through,
+     and appears only while scrolling up (see js/librarie.js) */
+  .to-top {
+    right: 6px;
+    bottom: 12px;
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    line-height: 26px;
+    background-color: transparent;
+  }
+  .to-top.visible {
+    opacity: 0.5;
+  }
+  .to-top:hover,
+  .to-top:active {
+    opacity: 1;
+  }
+  /* title, date and wave use the full column width (the wave never sticks out) */
+  .article-meta {
+    align-self: stretch;
+  }
+  /* long titles wrap instead of widening the column */
+  .mainContainer > div.content > div.innerContent > div.right,
+  .article-meta {
+    min-width: 0;
+  }
+  .article-title {
+    font-size: 34px;
+    line-height: 40px;
+    overflow-wrap: break-word;
+  }
+  /* extra space on the right keeps a free strip at the screen edge
+     where the small "↑" button sits, so it never covers the text */
   .mainContainer > div.content > div.innerContent > div.right {
-    padding: 20px;
+    padding: 20px 26px 20px 20px;
   }
   /* on phones the intro would cover half the screen, so it scrolls normally */
   .intro {
@@ -137,4 +371,28 @@
   .article-img {
     width: 100%;
   }
+}
+
+/* photo of a summary on the Gânduri page is a link to the article */
+a.article-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* links on this page do not take the site-wide link padding / font size */
+.library a,
+.article-title a,
+a.article-img,
+.read-more,
+.page-top a {
+  padding: 0;
+}
+
+.article-title a {
+  font: inherit;
+}
+
+.library a.active {
+  padding-left: 8px;
 }
